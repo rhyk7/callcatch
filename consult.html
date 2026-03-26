@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an AI Automation Consultation | CallCatch.ie</title>
+    <meta name="description" content="Book a 1-on-1 AI automation consultation with Richard. Get expert advice on automating your business workflows with AI. From EUR 49.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Consult page overrides ──────────────────────────────────────────── */
+
+        .consult-hero {
+            text-align: center;
+            padding: 4rem 1.5rem 2rem;
+        }
+
+        .consult-hero .subtitle {
+            max-width: 640px;
+        }
+
+        /* ── Consultation tiers ──────────────────────────────────────────────── */
+
+        .consult-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .consult-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .consult-card--popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(26, 115, 232, 0.15);
+        }
+
+        .consult-card .tier-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .consult-card .duration {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .consult-card .price {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .consult-card .card-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            min-height: 2.8rem;
+        }
+
+        .consult-card .btn {
+            width: 100%;
+            font-size: 1rem;
+            padding: 0.8rem 1.5rem;
+        }
+
+        /* ── About consultant ────────────────────────────────────────────────── */
+
+        .consult-about {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .consult-about h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .consult-about p {
+            color: var(--text-light);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* ── Testimonials placeholder ────────────────────────────────────────── */
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-card .quote {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .testimonial-card .role {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ── FAQ ─────────────────────────────────────────────────────────────── */
+
+        .faq-list {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .faq-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ── Contact form additions ──────────────────────────────────────────── */
+
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--white);
+        }
+
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ── Mobile ──────────────────────────────────────────────────────────── */
+
+        @media (max-width: 600px) {
+            .consult-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .consult-card--popular {
+                transform: none;
+            }
+
+            .consult-about {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="https://callcatch.ie" class="logo" style="text-decoration:none;">CallCatch.ie</a>
+            <a href="#contact" class="nav-cta">Book Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="consult-hero">
+            <h1>Book a 1-on-1 AI Automation Consultation</h1>
+            <p class="subtitle">Get expert advice on automating your business with AI. I'll review your workflows, recommend tools, and build a custom action plan — in one focused call.</p>
+        </section>
+
+        <section class="pricing" id="options">
+            <div class="consult-grid">
+                <div class="consult-card">
+                    <h3 class="tier-name">Quick Call</h3>
+                    <span class="duration">15 minutes</span>
+                    <span class="price">EUR 49</span>
+                    <p class="card-desc">Perfect for one specific question or quick advice.</p>
+                    <a href="#contact" class="btn" data-tier="Quick Call (15 min) - EUR 49">Book Quick Call</a>
+                </div>
+                <div class="consult-card consult-card--popular">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3 class="tier-name">Deep Dive</h3>
+                    <span class="duration">45 minutes</span>
+                    <span class="price">EUR 149</span>
+                    <p class="card-desc">Full workflow audit + custom automation plan.</p>
+                    <a href="#contact" class="btn" data-tier="Deep Dive (45 min) - EUR 149">Book Deep Dive</a>
+                </div>
+                <div class="consult-card">
+                    <h3 class="tier-name">Build Session</h3>
+                    <span class="duration">90 minutes</span>
+                    <span class="price">EUR 299</span>
+                    <p class="card-desc">We build your first automation together, live on the call.</p>
+                    <a href="#contact" class="btn" data-tier="Build Session (90 min) - EUR 299">Book Build Session</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>Who You'll Be Speaking With</h2>
+            <div class="consult-about">
+                <h3>Richard — AI Automation Specialist</h3>
+                <p>I'm Richard, based in Ireland. I've built AI automation systems that find leads, write proposals, handle customer conversations, and manage entire business pipelines — all running 24/7 without human intervention. I can show you how to do the same for your business.</p>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>What Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"Richard showed me how to automate my entire quoting process. What used to take me 2 hours a day now runs on its own."</p>
+                    <p class="author">Coming Soon</p>
+                    <p class="role">Testimonial placeholder</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"One call and I had a clear roadmap. He didn't try to overcomplicate it — just practical advice I could act on straight away."</p>
+                    <p class="author">Coming Soon</p>
+                    <p class="role">Testimonial placeholder</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"The build session was incredible. We set up a lead capture system live on the call and it was working before we hung up."</p>
+                    <p class="author">Coming Soon</p>
+                    <p class="role">Testimonial placeholder</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>What tools do you work with?</h3>
+                    <p>n8n, Make.com, Claude, voice AI, CRM systems, and more. I'm tool-agnostic — I recommend whatever fits your business best, not whatever pays me a referral fee.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What if I need more than a call?</h3>
+                    <p>I offer done-for-you automation packages starting at EUR 500. We can discuss this on the call if it makes sense for your situation.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How do I prepare?</h3>
+                    <p>Just bring your biggest workflow headache. No prep needed — I'll ask the right questions to understand your situation and give you a clear path forward.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Book Your Consultation</h2>
+            <p>Pick your session type, drop your details, and I'll be in touch within 24 hours to schedule.</p>
+            <form action="https://formspree.io/f/rhealysrfc@gmail.com" method="POST" class="contact-form">
+                <label for="session">Session Type</label>
+                <select id="session" name="session" required>
+                    <option value="" disabled selected>Choose a session...</option>
+                    <option value="Quick Call (15 min) - EUR 49">Quick Call (15 min) — EUR 49</option>
+                    <option value="Deep Dive (45 min) - EUR 149">Deep Dive (45 min) — EUR 149</option>
+                    <option value="Build Session (90 min) - EUR 299">Build Session (90 min) — EUR 299</option>
+                </select>
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="e.g. Sarah O'Brien">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="e.g. sarah@example.ie">
+
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 087 123 4567">
+
+                <label for="business">What does your business do?</label>
+                <input type="text" id="business" name="business" required placeholder="e.g. Plumbing company, 5 staff">
+
+                <label for="challenge">What's your biggest workflow headache?</label>
+                <textarea id="challenge" name="challenge" rows="3" placeholder="e.g. I spend 2 hours a day on quotes and follow-ups..."></textarea>
+
+                <button type="submit" class="btn">Book My Consultation</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="https://callcatch.ie">CallCatch.ie</a> | AI Automation Consultations | <a href="mailto:rhealysrfc@gmail.com">rhealysrfc@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Pre-select session type when clicking a tier's Book button
+        document.querySelectorAll('[data-tier]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var tier = this.getAttribute('data-tier');
+                var select = document.getElementById('session');
+                if (select) {
+                    for (var i = 0; i < select.options.length; i++) {
+                        if (select.options[i].value === tier) {
+                            select.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
